@@ -115,7 +115,7 @@ See COPYRIGHT and LICENSE files for more details.
           <td><%= event %></td>
           <td>
             <%= select_tag "ssf[event_actions][#{event}]",
-                           options_for_select(OpenProject::SharedSignals::EventPolicy::ACTIONS.map do |action|
+                           options_for_select(OpenProject::SharedSignals::EventPolicy.actions_for(event).map do |action|
                              [t("shared_signals.actions.#{action}"), action]
                            end, actions.fetch(event, "off")),
                            aria: { label: "#{event}: #{t('shared_signals.action')}" } %>

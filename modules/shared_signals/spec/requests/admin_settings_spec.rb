@@ -73,6 +73,27 @@ RSpec.describe "Shared Signals administration", :skip_csrf, type: :rails_request
       expect(names.index(:plugin_shared_signals)).to eq(names.index(:plugin_openid_connect) + 1)
     end
 
+    it "rejects account actions for session events" do
+      settings[:event_actions] = { "CaepSessionEstablished" => "delete" }
+      patch "/admin/settings/authentication/ssf", params: { ssf: settings }
+
+      expect(response).to redirect_to("/admin/settings/authentication/ssf")
+      expect(flash[:error]).to be_present
+      expect(Setting.shared_signals_ui).to be_empty
+    end
+
+    it "allows session actions for session events" do
+      settings[:event_actions] = { "CaepSessionEstablished" => "logout_session" }
+      allow(OpenProject::SharedSignals::OidcDiscovery).to receive(:token_endpoint).and_return("https://identity.example/token")
+
+      patch "/admin/settings/authentication/ssf", params: { ssf: settings.merge(transmitter_issuer: "https://signals.example",
+                                                                                oauth_issuer: "https://identity.example") }
+
+      expect(flash[:error]).to be_nil
+      expect(Setting.shared_signals_ui.deep_stringify_keys["event_actions"])
+        .to eq("CaepSessionEstablished" => "logout_session")
+    end
+
     it "rejects unknown actions" do
       settings[:event_actions]["RiscAccountDisabled"] = "unknown"
       patch "/admin/settings/authentication/ssf", params: { ssf: settings }
