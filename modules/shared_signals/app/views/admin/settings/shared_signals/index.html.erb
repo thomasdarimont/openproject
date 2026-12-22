@@ -1,0 +1,63 @@
+<% html_title t(:label_administration), t("shared_signals.title") %>
+
+<%= render Primer::OpenProject::PageHeader.new do |header| %>
+  <% header.with_title { t("shared_signals.title") } %>
+  <% header.with_breadcrumbs([{ href: admin_index_path, text: t(:label_administration) },
+                              { href: admin_settings_authentication_path, text: t(:label_authentication) },
+                              t("shared_signals.title")]) %>
+<% end %>
+
+<%= render Primer::OpenProject::SubHeader.new do |subheader| %>
+  <% subheader.with_action_button(
+       scheme: :primary,
+       leading_icon: :plus,
+       label: t("shared_signals.add_receiver"),
+       tag: :a,
+       test_selector: "shared-signals--add-receiver",
+       href: new_admin_settings_authentication_ssf_path,
+       disabled: !EnterpriseToken.allows_to?(:sso_auth_providers)
+     ) do %>
+    <%= t("shared_signals.receiver") %>
+  <% end %>
+<% end %>
+
+<% if @receivers.empty? %>
+  <%= render(Primer::Beta::Blankslate.new) do |component| %>
+    <% component.with_visual_icon(icon: :broadcast) %>
+    <% component.with_heading(tag: :h2).with_content(t("shared_signals.no_receivers")) %>
+    <% component.with_description { t("shared_signals.no_receivers_description") } %>
+  <% end %>
+<% else %>
+  <table class="generic-table">
+    <thead>
+      <tr>
+        <th><%= t(:attributes_name) %></th>
+        <th><%= t("shared_signals.transmitter_issuer") %></th>
+        <th><%= t("shared_signals.enabled") %></th>
+        <th><%= t("shared_signals.stream_status") %></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @receivers.each do |receiver| %>
+        <tr>
+          <td><%= link_to receiver.name, edit_admin_settings_authentication_ssf_path(receiver) %></td>
+          <td><%= receiver.transmitter_issuer %></td>
+          <td><%= receiver.enabled? ? t(:general_text_yes) : t(:general_text_no) %></td>
+          <td><%= t("shared_signals.stream_statuses.#{@stream_statuses.fetch(receiver.id, 'unknown')}", default: @stream_statuses.fetch(receiver.id, 'unknown').humanize) %></td>
+          <td class="buttons">
+            <%= button_to t("shared_signals.register"),
+                          register_admin_settings_authentication_ssf_receiver_path(receiver),
+                          method: :post,
+                          class: "button" %>
+            <%= button_to t(:button_delete),
+                          admin_settings_authentication_ssf_receiver_path(receiver),
+                          method: :delete,
+                          class: "button -danger",
+                          form: { data: { turbo_confirm: t("text_are_you_sure") } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

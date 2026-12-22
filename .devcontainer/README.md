@@ -85,6 +85,7 @@ This setup brings up a Traefik reverse proxy alongside KeyCloak as an authentica
 In contrast to the minimal setup, OpenProject will now be visible at https://openproject.localhost with a custom CA
 certificate. Also be sure to visit https://keycloak.localhost in your browser to trust the custom CA certificate
 temporarily.
+Keycloak also trusts the development root CA for outgoing HTTPS requests to OpenProject.
 
 Once you configure OpenProject with an enterprise token, the SSO login will start working. You can log in to KeyCloak
 with admin:admin.

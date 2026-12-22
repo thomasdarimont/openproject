@@ -29,6 +29,7 @@
 
 require "rack_session_access/capybara"
 require "retriable"
+require "selenium/webdriver"
 
 module AuthenticationHelpers
   def self.included(base)

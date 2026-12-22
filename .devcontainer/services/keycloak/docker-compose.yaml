@@ -39,8 +39,10 @@ services:
   keycloak:
     profiles:
       - keycloak
-    image: quay.io/keycloak/keycloak:26.8
+    image: quay.io/keycloak/keycloak:26.8.4
     restart: unless-stopped
+    volumes:
+      - cacert:/tls:ro,z
     networks:
       openproject:
     healthcheck:
@@ -65,6 +67,19 @@ services:
       - --http-management-scheme=http
       - --http-management-port=9000
       - --proxy-headers=xforwarded
+      - --truststore-paths=/tls/root_ca.crt
+      # Enable SSF Feature
+      - --features=preview,ssf
+      # the example applications are reached via plain http on the docker host,
+      # which Keycloak does not accept as push target by default
+      - --spi-ssf-transmitter--default--allow-insecure-push-targets=true
+      # deliver events within seconds, by default Keycloak pushes them every 30 seconds
+      - --spi-ssf-transmitter--default--outbox-drainer-interval=2s
+      # verbose logging for the SSF transmitter and its outbox, to follow stream management and SET delivery
+      - --log-level=INFO,org.keycloak.ssf:debug,org.keycloak.events.outbox:debug
+      # show login, logout and token request events in the log (by default only failed events are logged, at debug)
+      - --spi-events-listener--jboss-logging--success-level=info
+      - --spi-events-listener--jboss-logging--error-level=warn
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.keycloak.rule=Host(`keycloak.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}`)"
@@ -84,6 +99,8 @@ services:
     depends_on:
       keycloak-db:
         condition: service_healthy
+      ca-bundle:
+        condition: service_completed_successfully
 
   keycloak-db:
     profiles:

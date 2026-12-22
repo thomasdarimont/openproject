@@ -1,0 +1,130 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+<% html_title t(:label_administration), t("shared_signals.title") %>
+
+<%= render Primer::OpenProject::PageHeader.new do |header| %>
+  <% header.with_title { t("shared_signals.title") } %>
+  <% header.with_breadcrumbs([{ href: admin_index_path, text: t(:label_administration) },
+                              { href: admin_settings_authentication_path, text: t(:label_authentication) },
+                              t("shared_signals.title")]) %>
+<% end %>
+
+<p><%= t("shared_signals.delete_warning") %></p>
+<p><%= t("shared_signals.settings_help") %></p>
+
+<%= form_with url: admin_settings_authentication_ssf_path, method: :patch, scope: :ssf do |f| %>
+  <p>
+    <%= f.label :enabled, t("shared_signals.enabled") %>
+    <%= f.select :enabled, [[t(:general_text_yes), "true"], [t(:general_text_no), "false"]],
+                 selected: @configuration.enabled?.to_s %>
+  </p>
+  <p>
+    <%= f.label :transmitter_issuer, t("shared_signals.transmitter_issuer") %>
+    <%= f.url_field :transmitter_issuer, value: @settings.fetch("transmitter_issuer", @legacy_provider&.issuer) %>
+  </p>
+  <p>
+    <%= f.label :oauth_issuer, t("shared_signals.oauth_issuer") %>
+    <%= f.url_field :oauth_issuer, value: @settings.fetch("oauth_issuer", @legacy_provider&.issuer) %>
+  </p>
+  <p>
+    <%= f.label :credentials_mode, t("shared_signals.credentials_mode") %>
+    <%= f.select :credentials_mode,
+                 [[t("shared_signals.credentials.provider"), "provider"], [t("shared_signals.credentials.custom"), "custom"]],
+                 selected: @settings.fetch("credentials_mode", "provider") %>
+  </p>
+  <p>
+    <%= f.label :provider, t("shared_signals.credentials_provider") %>
+    <%= f.select :provider, @providers.map { |provider| [provider.display_name, provider.slug] },
+                 selected: @configuration.provider_slug || @legacy_provider&.slug, include_blank: true %>
+  </p>
+  <p>
+    <%= f.label :client_id, t("shared_signals.client_id") %>
+    <%= f.text_field :client_id, value: @settings["client_id"] %>
+  </p>
+  <p>
+    <%= f.label :client_secret, t("shared_signals.client_secret") %>
+    <%= f.password_field :client_secret, value: nil, autocomplete: "new-password" %>
+  </p>
+  <p><%= t("shared_signals.credentials_help") %></p>
+  <p>
+    <%= f.label :fallback_provider, t("shared_signals.fallback_provider") %>
+    <%= f.select :fallback_provider, @providers.map { |provider| [provider.display_name, provider.slug] },
+                 selected: @settings.fetch("fallback_provider", @legacy_provider&.slug), include_blank: true %>
+  </p>
+  <p><%= t("shared_signals.fallback_help") %></p>
+  <p>
+    <%= f.label :push_url, t("shared_signals.push_url") %>
+    <%= f.url_field :push_url, value: @settings.fetch("push_url", @configuration.push_url) %>
+  </p>
+  <p>
+    <%= f.label :delivery_method, t("shared_signals.delivery_method") %>
+    <%= f.select :delivery_method,
+                 options_for_select([[t("shared_signals.delivery.push"), "push"],
+                                     [t("shared_signals.delivery.poll"), "poll"]],
+                                    selected: @settings.fetch("delivery_method", "push"), disabled: "poll") %>
+  </p>
+  <p>
+    <%= f.label :authorization_mode, t("shared_signals.authorization_mode") %>
+    <%= f.select :authorization_mode,
+                 OpenProject::SharedSignals::Configuration::AUTHORIZATION_MODES.map { |mode| [t("shared_signals.authorization.#{mode}"), mode] },
+                 selected: @settings.fetch("authorization_mode", "generated") %>
+  </p>
+  <p>
+    <%= f.label :authorization_secret, t("shared_signals.authorization_header") %>
+    <%= f.password_field :authorization_secret, value: nil, autocomplete: "new-password" %>
+  </p>
+  <p><%= t("shared_signals.authorization_help") %></p>
+  <p>
+    <%= f.label :scim_mapping, t("shared_signals.scim_mapping") %>
+    <%= f.select :scim_mapping,
+                 OpenProject::SharedSignals::EventPolicy::SCIM_MAPPINGS.map { |value| [t("shared_signals.scim.#{value}"), value] },
+                 selected: @settings.fetch("scim_mapping", "none") %>
+  </p>
+  <p><%= t("shared_signals.scim_help") %></p>
+  <table>
+    <thead><tr><th><%= t("shared_signals.event") %></th><th><%= t("shared_signals.action") %></th></tr></thead>
+    <tbody>
+      <% actions = @settings.fetch("event_actions", OpenProject::SharedSignals::EventPolicy::DEFAULT_ACTIONS) %>
+      <% OpenProject::SharedSignals::EventPolicy.event_types.each do |event| %>
+        <tr>
+          <td><%= event %></td>
+          <td>
+            <%= select_tag "ssf[event_actions][#{event}]",
+                           options_for_select(OpenProject::SharedSignals::EventPolicy::ACTIONS.map do |action|
+                             [t("shared_signals.actions.#{action}"), action]
+                           end, actions.fetch(event, "off")),
+                           aria: { label: "#{event}: #{t('shared_signals.action')}" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <%= f.submit t(:button_save) %>
+<% end %>
+
+<%= button_to t("shared_signals.register"), register_admin_settings_authentication_ssf_path, method: :post %>

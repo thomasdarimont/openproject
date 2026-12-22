@@ -7,6 +7,22 @@ GIT
       capybara (~> 3.36)
 
 GIT
+  remote: https://github.com/easyssf/easyssf-ruby.git
+  revision: a959519043279039335be602bf26e4f500b673ea
+  ref: a959519043279039335be602bf26e4f500b673ea
+  specs:
+    easyssf-core (0.9.0.dev)
+    easyssf-receiver (0.9.0.dev)
+      easyssf-core (= 0.9.0.dev)
+      faraday (~> 2.12)
+      jwt (~> 3.4)
+      logger
+    easyssf-test (0.9.0.dev)
+      easyssf-core (= 0.9.0.dev)
+      faraday (~> 2.12)
+      jwt (~> 3.4)
+
+GIT
   remote: https://github.com/opf/md-to-pdf
   revision: a0c4345367e4b9fc869e0da191ec56bcc24bd877
   ref: a0c4345367e4b9fc869e0da191ec56bcc24bd877
@@ -204,6 +220,13 @@ PATH
   remote: modules/resource_management
   specs:
     openproject-resource_management (1.0.0)
+
+PATH
+  remote: modules/shared_signals
+  specs:
+    openproject-shared_signals (1.0.0)
+      easyssf-receiver
+      openproject-openid_connect
 
 PATH
   remote: modules/squashtm_integration
@@ -874,7 +897,6 @@ GEM
     mini_magick (5.4.1)
       logger
     mini_mime (1.1.5)
-    mini_portile2 (2.8.9)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
@@ -899,9 +921,6 @@ GEM
     net-smtp (0.5.2)
       net-protocol
     nio4r (2.7.5)
-    nokogiri (1.19.7)
-      mini_portile2 (~> 2.8.2)
-      racc (~> 1.4)
     nokogiri (1.19.7-aarch64-linux-gnu)
       racc (~> 1.4)
     nokogiri (1.19.7-aarch64-linux-musl)
@@ -1558,7 +1577,6 @@ PLATFORMS
   arm-linux-musl
   arm64-darwin
   arm64-darwin-25
-  ruby
   x86_64-darwin
   x86_64-linux
   x86_64-linux-gnu
@@ -1612,6 +1630,9 @@ DEPENDENCIES
   dry-core
   dry-monads
   dry-validation
+  easyssf-core!
+  easyssf-receiver!
+  easyssf-test!
   email_validator (~> 2.2.3)
   equivalent-xml (~> 0.6)
   erb_lint
@@ -1691,6 +1712,7 @@ DEPENDENCIES
   openproject-reporting!
   openproject-repositories!
   openproject-resource_management!
+  openproject-shared_signals!
   openproject-squashtm_integration!
   openproject-storages!
   openproject-team_planner!
@@ -1927,6 +1949,9 @@ CHECKSUMS
   dry-types (1.9.2) sha256=c52d3d6bdb0269fc299c44a7d9d5fcd736a63b393e2459b38728d9736b7df164
   dry-validation (1.11.1) sha256=70900bb5a2d911c8aab566d3e360c6bff389b8bf92ea8e04885ce51c41ff8085
   dumb_delegator (1.1.0) sha256=1ad255e5b095a2206a574c62b40c678f3d5c9151f1b3d0bae1b0463f7e40188e
+  easyssf-core (0.9.0.dev)
+  easyssf-receiver (0.9.0.dev)
+  easyssf-test (0.9.0.dev)
   em-http-request (1.1.7) sha256=16fbc72b2a6e20c804c564ac5d12e98668c6fcef8c3b1dd2387dff505f2efdab
   em-socksify (0.3.3) sha256=7d8d08a7a8acc1263173433a6b5540edd80a8a36e35a066b650c929a3a3974ed
   em-synchrony (1.0.6) sha256=6e7470a684d9bbc00d61d552911b65711540bd89e95c157156f5aacdd6f306ca
@@ -2046,7 +2071,6 @@ CHECKSUMS
   mime-types-data (3.2026.1103) sha256=cda7af94d895f1fd33e000acea800e6ed31e4c861e3d6c1a27c8b74f9e44dc64
   mini_magick (5.4.1) sha256=4f47de71c7aa285f37568c4742a586f467dc4df14d6a889ba344fae031a55cb2
   mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
-  mini_portile2 (2.8.9) sha256=0cd7c7f824e010c072e33f68bc02d85a00aeb6fce05bb4819c03dfd3c140c289
   minitest (6.1.0) sha256=ff373595aa8888631e8a5463986a76b3845346ae6d7fa46e139c1633d418076e
   msgpack (1.8.7) sha256=dfefec761b5f9047e6e8d95d2c7f8af4b3725d984a01942adc533aa819a2df33
   multi_json (1.21.2) sha256=245531eaf54bdba57aba515ff08b4503505c5e09911daa89c5a561e2f85bea8e
@@ -2061,7 +2085,6 @@ CHECKSUMS
   net-protocol (0.4.0) sha256=f9f90c8c6f64794a45160bf422177a336db12809de3beeeaa26b88fcd2e8c853
   net-smtp (0.5.2) sha256=35103cc04d6b2d94632f9928ede07483c24b70b9c0db1f231fea43909b678f3c
   nio4r (2.7.5) sha256=6c90168e48fb5f8e768419c93abb94ba2b892a1d0602cb06eef16d8b7df1dca1
-  nokogiri (1.19.7) sha256=abe94507c54cb18f872777b16bdca4aad32b1abdc4c52fe843f1c80fbdf992b8
   nokogiri (1.19.7-aarch64-linux-gnu) sha256=8f5e15d299602456406e1f03a9f3456cceb33a0722811e818d2ee2214eb4c84a
   nokogiri (1.19.7-aarch64-linux-musl) sha256=efe0c3602e6e54521bc21c681930ce5568e2d11203de17400710b2b3ca2e4cb4
   nokogiri (1.19.7-arm-linux-gnu) sha256=7fd1907125691aa89e838cc91161761c758b4e17bb32f0dd9b5515a82cc759af
@@ -2105,6 +2128,7 @@ CHECKSUMS
   openproject-reporting (1.0.0)
   openproject-repositories (1.0.0)
   openproject-resource_management (1.0.0)
+  openproject-shared_signals (1.0.0)
   openproject-squashtm_integration (1.0.0)
   openproject-storages (1.0.0)
   openproject-team_planner (1.0.0)

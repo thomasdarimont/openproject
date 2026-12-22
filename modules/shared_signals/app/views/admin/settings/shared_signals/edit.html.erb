@@ -1,0 +1,40 @@
+<% html_title t(:label_administration), t("shared_signals.title"), @receiver.name %>
+
+<%= render Primer::OpenProject::PageHeader.new do |header| %>
+  <% header.with_title { @receiver.name } %>
+  <% header.with_breadcrumbs([{ href: admin_index_path, text: t(:label_administration) },
+                              { href: admin_settings_authentication_path, text: t(:label_authentication) },
+                              { href: admin_settings_authentication_ssf_path, text: t("shared_signals.title") },
+                              @receiver.name]) %>
+<% end %>
+
+<%= render "form" %>
+
+<p>
+  <strong><%= t("shared_signals.stream_status") %>:</strong>
+  <%= t("shared_signals.stream_statuses.#{@stream_status}", default: @stream_status.humanize) %>
+</p>
+
+<div class="buttons">
+  <% EasySsf::StreamStatusValue.constants(false).each do |name| %>
+    <% status = EasySsf::StreamStatusValue.const_get(name) %>
+    <%= button_to t("shared_signals.stream_status_actions.#{status}"),
+                  stream_status_admin_settings_authentication_ssf_receiver_path(@receiver, status:),
+                  method: :post,
+                  class: "button" %>
+  <% end %>
+  <%= button_to t("shared_signals.verify_stream"),
+                verify_stream_admin_settings_authentication_ssf_receiver_path(@receiver),
+                method: :post,
+                class: "button" %>
+  <%= button_to t("shared_signals.delete_stream"),
+                delete_stream_admin_settings_authentication_ssf_receiver_path(@receiver),
+                method: :post,
+                class: "button",
+                form: { data: { turbo_confirm: t("shared_signals.delete_stream_confirmation") } } %>
+  <%= button_to t(:button_delete),
+                admin_settings_authentication_ssf_receiver_path(@receiver),
+                method: :delete,
+                class: "button -danger",
+                form: { data: { turbo_confirm: t("shared_signals.delete_receiver_confirmation") } } %>
+</div>

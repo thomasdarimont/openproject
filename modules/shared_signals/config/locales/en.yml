@@ -1,0 +1,83 @@
+en:
+  shared_signals:
+    title: Shared Signals
+    add_receiver: Add receiver
+    receiver: Receiver
+    receiver_alias: Alias
+    receiver_alias_help: The unique, URL-safe name used to register this receiver. Use a short name such as "keycloak".
+    receiver_alias_example: keycloak
+    no_receivers: No receivers configured yet.
+    no_receivers_description: Add a receiver to receive Shared Signals from a transmitter.
+    enabled: Enable receiver
+    transmitter_issuer: SSF transmitter issuer URL
+    oauth_issuer: OpenID Connect issuer URL for stream management
+    credentials_mode: Stream management credentials
+    credentials_provider: OpenID Connect provider for credentials
+    client_id: Custom client ID
+    client_secret: Custom client secret
+    credentials:
+      provider: Reuse an OpenID Connect provider's client credentials
+      custom: Use separate client credentials
+    credentials_help: The token endpoint is discovered from the OpenID Connect issuer. Leave the custom secret blank to retain it.
+    fallback_provider: Login provider for subjects without an issuer
+    fallback_help: Subjects with an issuer are matched to a unique OpenID Connect login provider. Subjects without one use this optional provider.
+    oauth_settings_required: Enter both issuer URLs and, for custom credentials, a client ID and secret.
+    push_url: Push delivery URL
+    delivery_method: Delivery method
+    delivery:
+      push: Push
+      poll: Poll (not yet implemented)
+    authorization_mode: Push authorization
+    authorization_header: Custom Authorization header
+    authorization:
+      generated: Generated bearer token
+      custom: Custom Authorization header
+      none: No authorization header
+    authorization_help: Enter the complete header value, for example "Bearer ...". Leave it blank to keep an existing custom value. Without a header, requests rely on signature verification only.
+    authorization_header_required: Enter an Authorization header for custom authorization.
+    invalid_authorization_header: The Authorization header must contain only printable ASCII characters, with no surrounding whitespace, and be at most 4096 characters.
+    poll_unavailable: Poll delivery is not implemented yet.
+    scim_mapping: SCIM externalId mapping
+    event: Event
+    action: Action
+    register: Register or refresh stream
+    delete_stream: Delete stream
+    stream_status: Stream status
+    stream_status_updated: Stream status changed to %{status}.
+    stream_statuses:
+      enabled: Enabled
+      paused: Paused
+      disabled: Disabled
+      unknown: Unknown
+      not_registered: Not registered
+    stream_status_actions:
+      enabled: Enable
+      paused: Pause
+      disabled: Disable
+    verify_stream: Verify stream
+    stream_verification_requested: Stream verification has been requested.
+    invalid_stream_status: Invalid stream status.
+    delete_stream_confirmation: Delete the stream at the transmitter? The receiver configuration will remain.
+    delete_receiver_confirmation: Delete this receiver and its stream at the transmitter?
+    stream_deleted: The SSF stream was deleted.
+    registered:
+      one: Registered %{count} stream.
+      other: Registered %{count} streams.
+    invalid_settings: Invalid Shared Signals settings.
+    disabled: Enable the Shared Signals receiver first.
+    no_stream: No stream was registered. Check the receiver's stream management configuration.
+    delete_warning: Deleting an account permanently removes its personal data. Only select delete for trusted events.
+    settings_help: Saving these settings overrides the corresponding environment settings and schedules stream registration.
+    scim_help: SCIM actions apply only to existing users linked to the fallback provider. No users are provisioned.
+    scim:
+      none: Not configured
+      provider_subject: OpenID Connect subject
+      openproject_user_id: OpenProject user ID
+    actions:
+      "off": Do not request
+      observe: Request without action
+      logout_session: Log out the named session (all sessions if no session is named)
+      logout_user: Log out all user sessions
+      lock: Lock user and log out
+      unlock: Unlock an SSF-locked user
+      delete: Delete user

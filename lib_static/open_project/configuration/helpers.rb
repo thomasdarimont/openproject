@@ -215,6 +215,7 @@ module OpenProject
         @ssrf_protection_ip_allowlist ||= self["ssrf_protection_ip_allowlist"]
           .split(/[\s,]+/)
           .map(&:strip)
+          .reject(&:blank?)
           .map do |addr|
             IPAddr.new(addr)
           rescue IPAddr::InvalidAddressError => e

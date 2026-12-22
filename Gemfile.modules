@@ -10,6 +10,17 @@ gem 'omniauth-openid-connect',
     git: 'https://github.com/opf/omniauth-openid-connect.git',
     ref: '21f27e8c0bf5b7523bd7c7caddf87dd68de3143a'
 
+# The receiver of the OpenID Shared Signals Framework used by modules/shared_signals.
+# One repository holds the gems, each in a folder of its own.
+git 'https://github.com/easyssf/easyssf-ruby.git', ref: 'a959519043279039335be602bf26e4f500b673ea' do
+  gem 'easyssf-core', require: 'easy_ssf'
+  gem 'easyssf-receiver', require: 'easy_ssf/receiver'
+
+  group :test do
+    gem 'easyssf-test', require: false
+  end
+end
+
 group :opf_plugins do
     # included so that engines can reference OpenProject::Version
     $:.push File.expand_path("../lib", __FILE__)
@@ -17,6 +28,7 @@ group :opf_plugins do
   gem 'openproject-auth_plugins',              path: 'modules/auth_plugins'
   gem 'openproject-auth_saml',                 path: 'modules/auth_saml'
   gem 'openproject-openid_connect',            path: 'modules/openid_connect'
+  gem 'openproject-shared_signals',            path: 'modules/shared_signals'
   gem 'openproject-xls_export',                path: 'modules/xls_export'
   gem 'costs',                                 path: 'modules/costs'
   gem 'openproject-reporting',                 path: 'modules/reporting'

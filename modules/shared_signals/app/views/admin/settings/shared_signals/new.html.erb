@@ -1,0 +1,11 @@
+<% html_title t(:label_administration), t("shared_signals.title"), t("shared_signals.add_receiver") %>
+
+<%= render Primer::OpenProject::PageHeader.new do |header| %>
+  <% header.with_title { t("shared_signals.add_receiver") } %>
+  <% header.with_breadcrumbs([{ href: admin_index_path, text: t(:label_administration) },
+                              { href: admin_settings_authentication_path, text: t(:label_authentication) },
+                              { href: admin_settings_authentication_ssf_path, text: t("shared_signals.title") },
+                              t("shared_signals.add_receiver")]) %>
+<% end %>
+
+<%= render "form" %>
